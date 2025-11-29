@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Homework 4</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+    <!-- GIF 필요하면 p5.gif.js 추가 후 saveGif 사용 -->
+  </head>
+  <body>
+    <script>
+      let startTime;
+      let accentColor3;  
+
+      function setup() {
+        createCanvas(600, 400);
+        frameRate(60);
+        colorMode(HSB, 360, 100, 100, 100); 
+        startTime = millis();
+        accentColor3 = color(200, 80, 90);
+      }
+
+      function draw() {
+        let t = (millis() - startTime) / 1000.0;
+        let tNorm = (t % 10) / 10.0; // 10초 루프
+
+        background(0, 0, 96); 
+        let w = width / 3;
+
+        for (let i = 0; i < 3; i++) {
+          push();
+          translate(i * w, 0);
+          drawPanel(w, height, i, tNorm);
+          pop();
+        }
+
+        if (frameCount % 60 === 0) {
+          accentColor3 = color(random(360), 80, 90);
+        }
+      }
+
+      function drawPanel(w, h, idx, t) {
+        let baseA, baseB;
+        if (idx === 0) {
+          baseA = color(50, 10, 100);
+          baseB = color(30, 30, 95);
+        } else if (idx === 1) {
+          baseA = color(120, 20, 95);
+          baseB = color(150, 30, 90);
+        } else {
+          baseA = color(200, 30, 95);
+          baseB = color(220, 20, 90);
+        }
+
+        let bgColAmt = (sin(TWO_PI * t + idx) + 1) / 2;
+        let panelBg = lerpColor(baseA, baseB, bgColAmt);
+
+        noStroke();
+        fill(panelBg);
+        rect(6, 6, w - 12, h - 12, 6);
+
+        stroke(0, 0, 30);
+        strokeWeight(3);
+
+        // 패널 1
+        if (idx === 0) {
+          for (let x = 20; x < w - 20; x += 28) {
+            let yOffset = sin(TWO_PI * t * 2 + x * 0.1) * 5;
+            fill(50, 90, 100);
+            ellipse(x, 30 + yOffset, 18, 18);
+
+            let xOffset = cos(TWO_PI * t * 2 + x * 0.15) * 3;
+            fill(230, 60, 80);
+            rect(x + 6 + xOffset, 18 + yOffset, 18, 18);
+          }
+
+          let triScale = 1.0 + 0.2 * sin(TWO_PI * t);
+          fill(280, 30, 80);
+          let midX = w / 2;
+          let baseY = h - 40;
+          triangle(
+            midX, baseY - 40 * triScale,
+            40,  h - 90 * triScale,
+            w - 40, h - 90 * triScale
+          );
+        }
+
+        // 패널 2
+        if (idx === 1) {
+          let rW1 = 60 + 10 * sin(TWO_PI * t * 1.5);
+          let rH1 = 40 + 5 * cos(TWO_PI * t * 1.5);
+          fill(220, 40, 90);
+          ellipse(50, 80 + 10 * sin(TWO_PI * t * 1.2), rW1, rH1);
+
+          let r2 = 70 + 10 * sin(TWO_PI * t + PI / 3);
+          fill(100, 50, 95);
+          ellipse(w - 60, 60, r2, r2);
+
+          let triH = 100 * (1.0 + 0.2 * sin(TWO_PI * t));
+          let triTopY = 40 + 10 * sin(TWO_PI * t * 0.8);
+          fill(120, 40, 70);
+          triangle(
+            w / 2, triTopY,
+            w / 2 - 40, triTopY + triH,
+            w / 2 + 40, triTopY + triH
+          );
+
+          let barH = 12 + 5 * (sin(TWO_PI * t * 2) + 1) / 2;
+          fill(0, 0, 30);
+          rect(20, h - 40, w - 40, barH, 6);
+        }
+
+        // 패널 3
+        if (idx === 2) {
+          noStroke();
+
+          let rectH = h / 3 + 20 * sin(TWO_PI * t);
+          fill(0, 60, 90);
+          rect(12, 12, w / 2 - 18, rectH, 6);
+
+          let hueArc = (200 + 80 * t * 2) % 360;
+          fill(hueArc, 70, 90);
+          let arcSize = 80 + 10 * cos(TWO_PI * t);
+          arc(w - 40, 40, arcSize, arcSize, PI, TWO_PI);
+
+          fill(50, 50, 90);
+          let topY = h / 2 + 20 + 20 * sin(TWO_PI * t);
+          triangle(
+            40, topY,
+            w / 2, h - 30,
+            w - 30, h / 2 + 50
+          );
+
+          let sizeCircle = 40 + 15 * (sin(TWO_PI * t * 1.8) + 1) / 2;
+          let baseCircleColor = color(160, 60, 90);
+          let circleCol = lerpColor(baseCircleColor, accentColor3, (sin(TWO_PI * t) + 1) / 2);
+          fill(circleCol);
+          ellipse(w / 2 + 30, h / 2 - 10, sizeCircle, sizeCircle);
+
+          stroke(0, 0, 20);
+          strokeWeight(2);
+          let yLineOffset = 10 * sin(TWO_PI * t * 1.3);
+          line(20, h - 20 + yLineOffset, w - 20, h - 80 + yLineOffset);
+        }
+
+        noFill();
+        stroke(0, 0, 40);
+        strokeWeight(1.5);
+        rect(6, 6, w - 12, h - 12, 6);
+      }
+
+      function keyPressed() {
+        if (key === 's' || key === 'S') {
+          startTime = millis();
+          // saveGif('mySketch', 10); // 필요하면 라이브러리 추가 후 사용
+        }
+      }
+    </script>
+  </body>
+</html>

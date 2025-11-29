@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Homework 1</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <script>
+      function setup() {
+        createCanvas(600, 400);
+        noLoop();
+      }
+
+      function draw() {
+        background(240);
+
+        let w = width / 3; // 패널 폭
+        for (let i = 0; i < 3; i++) {
+          push();
+          translate(i * w, 0);
+          drawPanel(w, height, i);
+          pop();
+        }
+      }
+
+      function drawPanel(w, h, idx) {
+        // 배경
+        noStroke();
+        if (idx == 0) fill(255, 250, 220);
+        else if (idx == 1) fill(200, 255, 200);
+        else fill(200, 220, 255);
+        rect(0, 0, w, h);
+
+        stroke(0);
+        strokeWeight(2);
+
+        if (idx == 0) {
+          fill(255, 200, 0);
+          ellipse(w/2, h/2, 60, 60);
+          fill(100, 100, 250);
+          rect(w/4, h/3, 40, 40);
+          fill(0);
+          triangle(w/2, h/4, w/2 - 30, h/2, w/2 + 30, h/2);
+        }
+
+        if (idx == 1) {
+          fill(200, 0, 0);
+          ellipse(w/2, h/2, 80, 80);
+          fill(0, 200, 0);
+          rect(w/2 - 30, h/2 - 30, 60, 60);
+          fill(0, 0, 200);
+          triangle(w/2, h/2 - 50, w/2 - 40, h/2 + 40, w/2 + 40, h/2 + 40);
+        }
+
+        if (idx == 2) {
+          fill(255, 150, 0);
+          rect(w/4, h/4, 80, 80);
+          fill(150, 0, 200);
+          ellipse(w/2, h/2, 60, 60);
+          fill(0);
+          triangle(w/2, h/4, w/2 - 30, h/2, w/2 + 30, h/2);
+        }
+      }
+
+      function keyPressed() {
+        if (key === 's' || key === 'S') {
+          saveCanvas('simple_abstract_art', 'png');
+        }
+      }
+    </script>
+  </body>
+</html>
